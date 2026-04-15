@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ollie Forbes — Digital Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --surface-1: #101010;
+    --surface-2: #181818;
+    --text: #ede9e2;
+    --muted-1: #7a7670;
+    --muted-2: #555250;
+    --accent: #c9b99a;
+    --accent-2: #a89070;
+    --border-1: rgba(255,255,255,0.06);
+    --border-2: rgba(255,255,255,0.12);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border-1);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted-1);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    border-bottom: 0.5px solid var(--border-1);
+  }
+
+  .hero-inner {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: flex-end;
+    gap: 80px;
+  }
+
+  .hero-text { padding-bottom: 8px; }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-1);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(64px, 9vw, 128px);
+    line-height: 0.95;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--muted-1);
+    max-width: 360px;
+    line-height: 1.8;
+  }
+
+  .hero-portrait {
+    flex-shrink: 0;
+  }
+
+  .hero-portrait img {
+    width: 260px;
+    height: 320px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: grayscale(20%);
+  }
+
+  .hero-portrait .portrait-label {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    text-align: center;
+  }
+
+  /* SECTION TEMPLATE */
+  .section {
+    padding: 96px 48px;
+    border-bottom: 0.5px solid var(--border-1);
+  }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    font-weight: 500;
+    padding-top: 4px;
+    position: sticky;
+    top: 72px;
+  }
+
+  .section-content { }
+
+  /* ABOUT */
+  .about-text {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text);
+    font-weight: 300;
+    max-width: 640px;
+  }
+
+  /* EDUCATION */
+  .edu-entry { margin-bottom: 48px; }
+  .edu-entry:last-child { margin-bottom: 0; }
+
+  .edu-institution {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .edu-degree {
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .edu-detail {
+    font-size: 13px;
+    color: var(--muted-1);
+    line-height: 1.9;
+  }
+
+  /* EXPERIENCE */
+  .exp-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  .exp-type {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+
+  .exp-list {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .exp-list li {
+    font-size: 14px;
+    color: var(--muted-1);
+    padding: 12px 0;
+    border-top: 0.5px solid var(--border-1);
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 3px;
+    background: var(--accent-2);
+    border-radius: 50%;
+  }
+
+  /* SKILLS */
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .skills-col-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .skill-item {
+    font-size: 14px;
+    color: var(--muted-1);
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border-1);
+    transition: color 0.2s;
+  }
+
+  .skill-item:hover { color: var(--text); }
+
+  /* WORK */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-1);
+    border: 0.5px solid var(--border-1);
+  }
+
+  .work-card {
+    background: var(--surface-1);
+    padding: 40px 36px 36px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  .work-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--surface-2);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .work-card:hover::before { opacity: 1; }
+
+  .work-card-num {
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-card-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 20px;
+  }
+
+  .work-card-arrow {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .work-card-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+
+  .arrow-icon {
+    width: 32px;
+    height: 32px;
+    border: 0.5px solid var(--border-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .work-card:hover .arrow-icon {
+    transform: translate(3px, -3px);
+    border-color: var(--accent-2);
+  }
+
+  .arrow-icon svg { color: var(--muted-1); transition: color 0.3s; }
+  .work-card:hover .arrow-icon svg { color: var(--accent); }
+
+  /* CONTACT */
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+
+  .contact-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 0.5px solid var(--border-1);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item:first-child { border-top: 0.5px solid var(--border-1); }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    font-weight: 500;
+    min-width: 80px;
+  }
+
+  .contact-value {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .contact-item:hover .contact-value { color: var(--accent); }
+
+  .contact-external {
+    font-size: 11px;
+    color: var(--muted-2);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--muted-2);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: 0.05em;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+
+    #hero { padding: 80px 24px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-portrait { order: -1; }
+    .hero-portrait img { width: 100%; height: 240px; }
+
+    .section { padding: 64px 24px; }
+    .section-grid { grid-template-columns: 1fr; gap: 24px; }
+    .section-label { position: static; }
+
+    .skills-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .work-grid { grid-template-columns: 1fr; }
+
+    footer { padding: 32px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    nav { padding: 0 32px; }
+    #hero { padding: 0 32px 64px; }
+    .section { padding: 80px 32px; }
+    .section-grid { grid-template-columns: 160px 1fr; gap: 0 48px; }
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 40px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Ollie Forbes</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Digital Media — UWE Bristol</p>
+      <h1 class="hero-name">Ollie<br><em>Forbes</em></h1>
+      <p class="hero-desc">Motion graphics, moving image production, and UX interface design. Creating work that communicates with clarity and purpose.</p>
+    </div>
+    <div class="hero-portrait">
+      <img src="me.jpg" alt="Portrait of Ollie Forbes">
+      <p class="portrait-label">Bristol, UK</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-grid">
+    <div class="section-label">About</div>
+    <div class="section-content">
+      <p class="about-text">Digital Media student currently studying at UWE. Eager to develop my skills and knowledge of motion graphics and moving/still image production with a specific focus on implementing effective user experience interface design. Committed to working well within a team/organisation and producing appropriate, high-standard work that people are proud of.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <div class="section-grid">
+    <div class="section-label">Education</div>
+    <div class="section-content">
+      <div class="edu-entry">
+        <div class="edu-institution">University of the West of England</div>
+        <div class="edu-degree">BSc (Hons) Digital Media</div>
+      </div>
+      <div class="edu-entry">
+        <div class="edu-institution">A-Levels</div>
+        <div class="edu-detail">
+          Media Studies — A<br>
+          Geography — B<br>
+          Combined Science — D*<br>
+          EPQ: Red Bull Marketing Strategy
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="section-grid">
+    <div class="section-label">Experience</div>
+    <div class="section-content">
+      <div class="exp-header">
+        <div class="exp-company">Microsol</div>
+        <div class="exp-type">Part Time</div>
+      </div>
+      <ul class="exp-list">
+        <li>Designed and animated technical explainer content for a pharmaceutical startup, translating complex processes into accessible visuals.</li>
+        <li>Developed storyboards and visual concepts, ensuring alignment with brand identity.</li>
+        <li>Supported brand audit and guidelines creation, improving visual consistency across assets.</li>
+        <li>Presented work to clients and refined outputs through iterative feedback.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="section-grid">
+    <div class="section-label">Skills &amp; Toolkit</div>
+    <div class="section-content">
+      <div class="skills-wrap">
+        <div>
+          <div class="skills-col-label">Disciplines</div>
+          <div class="skill-item">Videography (Post/Pre Production Editing)</div>
+          <div class="skill-item">Motion Graphics and Animation</div>
+          <div class="skill-item">User Experience Research &amp; Interface Design</div>
+          <div class="skill-item">Visual Communication &amp; Prototyping</div>
+          <div class="skill-item">Project Management &amp; Team Coordination</div>
+          <div class="skill-item">2D/3D Asset Creation</div>
+        </div>
+        <div>
+          <div class="skills-col-label">Tools</div>
+          <div class="skill-item">Adobe Creative Suite (Pr, Ae, Ps, Ai, Id)</div>
+          <div class="skill-item">Microsoft 365</div>
+          <div class="skill-item">Figma / Miro</div>
+          <div class="skill-item">Blender / Maya</div>
+          <div class="skill-item">FL Studio</div>
+          <div class="skill-item">HTML / CSS / JS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section">
+  <div class="section-grid">
+    <div class="section-label">Selected Work</div>
+    <div class="section-content">
+      <div class="work-grid">
+
+        <a href="advanced-technologies.html" class="work-card">
+          <div class="work-card-num">01</div>
+          <div class="work-card-title">Advanced Technologies</div>
+          <div class="work-card-arrow">
+            <span class="work-card-tag">Project</span>
+            <span class="arrow-icon">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 12L12 2M12 2H5M12 2V9"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="design-enterprise-studio.html" class="work-card">
+          <div class="work-card-num">02</div>
+          <div class="work-card-title">Design Enterprise Studio</div>
+          <div class="work-card-arrow">
+            <span class="work-card-tag">Project</span>
+            <span class="arrow-icon">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 12L12 2M12 2H5M12 2V9"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="comprehensive-creative-technologies.html" class="work-card">
+          <div class="work-card-num">03</div>
+          <div class="work-card-title">Comprehensive Creative Technologies Project</div>
+          <div class="work-card-arrow">
+            <span class="work-card-tag">Project</span>
+            <span class="arrow-icon">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 12L12 2M12 2H5M12 2V9"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="section-grid">
+    <div class="section-label">Contact</div>
+    <div class="section-content">
+      <div class="contact-links">
+        <span class="contact-item" id="phone-link" style="cursor:pointer;">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value" id="phone-val">&nbsp;</span>
+          <span class="contact-external">↗</span>
+        </span>
+        <span class="contact-item" id="email-link" style="cursor:pointer;">
+          <span class="contact-label">Email</span>
+          <span class="contact-value" id="email-val">&nbsp;</span>
+          <span class="contact-external">↗</span>
+        </span>
+        <a href="https://linkedin.com/in/ollie-forbes/" target="_blank" rel="noopener" class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/ollie-forbes/</span>
+          <span class="contact-external">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Ollie Forbes</span>
+  <span class="footer-copy">Digital Media · UWE Bristol</span>
+</footer>
+
+<script>
+  // Obfuscated contact details
+  (function() {
+    var p = ['0','7','5','0','6','6','1','9','3','1','0'];
+    var phoneNum = p.join('');
+    var e1 = 'ozforbes1';
+    var e2 = 'gmail';
+    var e3 = 'com';
+    var email = e1 + '@' + e2 + '.' + e3;
+
+    var phoneEl = document.getElementById('phone-val');
+    var emailEl = document.getElementById('email-val');
+    phoneEl.textContent = phoneNum;
+    emailEl.textContent = email;
+
+    document.getElementById('phone-link').addEventListener('click', function() {
+      window.location.href = 'tel:' + phoneNum;
+    });
+    document.getElementById('email-link').addEventListener('click', function() {
+      window.location.href = 'mailto:' + email;
+    });
+  })();
+</script>
+
+</body>
+</html>

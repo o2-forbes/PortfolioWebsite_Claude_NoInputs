@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Technologies — Ollie Forbes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --surface-1: #101010;
+    --surface-2: #181818;
+    --text: #ede9e2;
+    --muted-1: #7a7670;
+    --muted-2: #555250;
+    --accent: #c9b99a;
+    --accent-2: #a89070;
+    --border-1: rgba(255,255,255,0.06);
+    --border-2: rgba(255,255,255,0.12);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border-1);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted-1);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-back:hover { color: var(--text); }
+
+  .nav-back svg { transition: transform 0.2s; }
+  .nav-back:hover svg { transform: translateX(-3px); }
+
+  .project-hero {
+    padding: 140px 48px 80px;
+    border-bottom: 0.5px solid var(--border-1);
+  }
+
+  .project-index {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 24px;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.05;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    max-width: 800px;
+    margin-bottom: 40px;
+  }
+
+  .project-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item { }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .meta-value {
+    font-size: 14px;
+    color: var(--muted-1);
+  }
+
+  .project-body {
+    padding: 80px 48px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 80px;
+    margin-bottom: 64px;
+  }
+
+  .body-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    font-weight: 500;
+    padding-top: 4px;
+    position: sticky;
+    top: 72px;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted-1);
+    max-width: 640px;
+  }
+
+  .body-text p { margin-bottom: 20px; }
+  .body-text p:last-child { margin-bottom: 0; }
+
+  .placeholder-media {
+    grid-column: 2;
+    background: var(--surface-1);
+    border: 0.5px solid var(--border-1);
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .placeholder-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+
+  .project-nav {
+    padding: 48px;
+    border-top: 0.5px solid var(--border-1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .project-nav a {
+    color: var(--muted-1);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .project-nav a:hover { color: var(--text); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .project-hero { padding: 100px 24px 60px; }
+    .project-body { padding: 60px 24px; }
+    .project-grid { grid-template-columns: 1fr; gap: 20px; }
+    .body-label { position: static; }
+    .placeholder-media { grid-column: 1; }
+    .project-nav { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Ollie Forbes</a>
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 7H2M2 7L7 2M2 7L7 12"/>
+    </svg>
+    Back
+  </a>
+</nav>
+
+<div class="project-hero">
+  <div class="project-index">01 — Selected Work</div>
+  <h1 class="project-title">Advanced <em>Technologies</em></h1>
+  <div class="project-meta">
+    <div class="meta-item">
+      <div class="meta-label">Type</div>
+      <div class="meta-value">University Project</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Disciplines</div>
+      <div class="meta-value">Motion Graphics · Digital Media</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Context</div>
+      <div class="meta-value">UWE Bristol</div>
+    </div>
+  </div>
+</div>
+
+<div class="project-body">
+
+  <div class="project-grid">
+    <div class="body-label">Overview</div>
+    <div class="body-text">
+      <p>This project explores the intersection of emerging technologies and visual communication, examining how advanced digital tools can be applied to create meaningful, purposeful media.</p>
+      <p>The work investigates techniques in motion graphics and digital production, pushing the boundaries of what's achievable through contemporary technology and creative practice.</p>
+    </div>
+  </div>
+
+  <div class="project-grid">
+    <div class="body-label">Process</div>
+    <div class="body-text">
+      <p>Beginning with research and concept development, the project moved through iterative stages of prototyping and refinement. Each phase built on the last, with regular reflection ensuring the work stayed true to its original intent.</p>
+      <p>Tools and techniques were selected deliberately to serve the creative vision, rather than driving it — a principle that underpins all work in this collection.</p>
+    </div>
+  </div>
+
+  <div class="project-grid">
+    <div class="body-label">Media</div>
+    <div class="placeholder-media">
+      <span class="placeholder-label">Project media — add files here</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="project-nav">
+  <a href="index.html">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 7H2M2 7L7 2M2 7L7 12"/>
+    </svg>
+    All Work
+  </a>
+  <a href="design-enterprise-studio.html">
+    Next Project
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M2 7h10M12 7L7 2M12 7L7 12"/>
+    </svg>
+  </a>
+</div>
+
+</body>
+</html>
